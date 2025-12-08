@@ -4,7 +4,12 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"slices"
 )
-
+/*
+	Custom UI Library I made for this Project
+    I Plan on Reusing them for future things
+    So I made them modular structs you can just
+    Plop into Projects to use
+*/
 var RenderNewLines bool // will make a new line if a newline is present
 type Vector2 struct {
 	X, Y int
@@ -140,7 +145,7 @@ func (bar *Contacts_Bar)Render(scrn tcell.Screen){
 		x = 1
 	}
 }
-// added because I plan to add hashing to this at somepoint
+// added because I might need hashing at some point
 func (bar *Contacts_Bar)Add_Contact(contact string){
 	bar.Contacts = append(bar.Contacts,contact)
 }
@@ -298,7 +303,6 @@ func (box *Input_Box)handle_control_keys(scrn tcell.Screen, key tcell.Key){
 		}
 	}
 }
-
 
 func New_Rectangle(x, y, L, W int, outline, inside tcell.Color) (ret Rectangle) {
 	ret.Pos.X = x

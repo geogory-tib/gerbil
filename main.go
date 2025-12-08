@@ -39,15 +39,16 @@ func main() {
 	app_screen.SetStyle(tcell.StyleDefault)
 	app_screen.Clear()
 	ui.RenderNewLines = true
-	
+	c_box := ui.New_Contact_Box(0,0,35,35,tcell.ColorDeepPink,tcell.ColorDarkRed)
+	c_box.Contacts = append(c_box.Contacts,"Gooner","John Pork","FReak Bokbb", "Server")
+	c_box.HighLighted_Contact = 1
+	c_box.Render(app_screen)
 	app_screen.Show()
 	for {
 		event := app_screen.PollEvent()
 		switch a := event.(type) {
 		case *tcell.EventKey:
-			if a.Rune() == 'i'{
-				input_box.Get_Input(app_screen)
-			}
+			_ = a.Key()
 			return
 		}
 	}
